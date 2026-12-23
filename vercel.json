@@ -50,14 +50,14 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
-          "value": "anaratnaturals.vercel.app"
+          "value": "anaratnaturals\\.vercel\\.app"
         }
       ],
-      "destination": "https://www.anaratnaturals.com/$1",
+      "destination": "https://www.anaratnaturals.com/:path*",
       "permanent": true
     },
     {
