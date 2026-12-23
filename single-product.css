@@ -437,3 +437,21 @@ body.cart-open{overflow:hidden}
 .blog-section a:focus-visible{outline:3px solid #a58a51;outline-offset:4px}
 @media(max-width:800px){.blog-section-head{grid-template-columns:1fr;gap:13px;margin-bottom:27px}.blog-heading-note{margin:0;max-width:560px}.blog-section .blog-card{min-height:245px}}
 @media(max-width:560px){.blog-section{padding:58px 6%}.blog-section-head h2{font-size:32px}.blog-heading-note{font-size:13px}.blog-section .blog-card-grid{grid-template-columns:1fr;gap:13px}.blog-section .blog-card{min-height:0;padding:22px}.blog-section .blog-card h3{font-size:21px}.blog-section .blog-more{margin-top:25px}.blog-section .blog-more a{width:100%;justify-content:center;text-align:center}}
+
+
+/* iPhone and narrow-screen layout safeguards */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{min-width:320px}
+img,svg,video,canvas{max-width:100%}
+main,header,footer,section{min-width:0}
+@media(max-width:390px){
+ .announcement{padding-inline:8px;gap:7px;font-size:6.5px;letter-spacing:.08em}
+ .header{gap:7px;padding-inline:4%}
+ .brand{min-width:0;gap:7px;letter-spacing:.08em}
+ .brand img{flex:0 0 36px}
+ .brand span{min-width:0;font-size:9px}
+ .mobile-menu-toggle{flex:0 0 42px}
+ .header-actions{gap:4px}
+ .header-cta{font-size:8px;padding-inline:2px}
+ .wa-float{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+}
