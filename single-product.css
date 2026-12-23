@@ -455,3 +455,74 @@ main,header,footer,section{min-width:0}
  .header-cta{font-size:8px;padding-inline:2px}
  .wa-float{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
 }
+
+
+/* iPad mini and tablet portrait responsive layout (744–900px) */
+@media (min-width:621px) and (max-width:900px){
+  .header{
+    position:relative;
+    height:76px;
+    min-height:76px;
+    padding:0 4%;
+    gap:12px;
+  }
+  .brand{min-width:0;flex:1 1 auto;gap:8px;font-size:11px;letter-spacing:.09em}
+  .brand img{width:42px;height:42px;flex:0 0 42px}
+  .brand span{min-width:0}
+  .brand small{font-size:6px;letter-spacing:.11em}
+  .mobile-menu-toggle{
+    display:flex;
+    flex:0 0 44px;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    min-height:44px;
+  }
+  .header nav,
+  .header nav.is-open{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    z-index:100;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:10px 4% 16px;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    box-shadow:0 14px 22px #173b2918;
+  }
+  .header nav.is-open{display:flex}
+  .header nav a{
+    display:flex;
+    justify-content:flex-start;
+    min-height:48px;
+    padding:13px 10px;
+    border:0;
+    border-bottom:1px solid #edf0e9;
+    border-radius:0;
+    font-size:12px;
+  }
+  .header nav a:last-child{border-bottom:0}
+  .header-actions{flex:0 0 auto;gap:8px}
+  .header-cta{font-size:9px;white-space:nowrap}
+  .hero-banner,.hero-banner picture,.hero-banner img{max-width:100%}
+  .anarat-heading-row{gap:24px}
+  .anarat-heading-row>p{max-width:340px}
+  .benefit-grid,.ingredient-grid.ingredient-grid-nine,.ritual-card-grid{
+    min-width:0;
+  }
+  .benefit-grid article,.ingredient-grid article,.ritual-card-grid article,
+  .anarat-shop>*{min-width:0}
+  .section,.anarat-benefits,.ingredients-section,.anarat-ritual.ritual-showcase,
+  .anarat-reviews,.faq,.order-section{min-width:0}
+}
+@media(max-width:900px){
+  .shop-showcase,.shop-showcase>*{min-width:0}
+  .pack-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pack-options>div{min-width:0;overflow-wrap:anywhere}
+  .shop-actions>*{min-width:0}
+  .anarat-marquee{max-width:100%}
+}
