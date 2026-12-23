@@ -590,3 +590,31 @@ main,header,footer,section{min-width:0}
   .pack-options>*{min-width:0;overflow-wrap:anywhere}
   .footer,.footer>*{min-width:0;max-width:100%}
 }
+
+
+/* iPad Mini portrait: keep the header Shop now CTA fully inside the viewport */
+@media (min-width:621px) and (max-width:900px){
+  .header{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    padding-left:clamp(14px,3vw,24px);
+    padding-right:clamp(14px,3vw,24px);
+    gap:clamp(8px,1.6vw,14px);
+  }
+  .header>.brand{flex:1 1 0;min-width:0;max-width:100%;}
+  .header>.mobile-menu-toggle{flex:0 0 44px;}
+  .header>.header-actions{display:flex;flex:0 0 auto;min-width:max-content;max-width:none;margin-left:0;}
+  .header>.header-actions>.header-cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    min-width:max-content;
+    white-space:nowrap;
+    padding:10px 2px;
+    font-size:9px;
+    line-height:1.2;
+  }
+}
