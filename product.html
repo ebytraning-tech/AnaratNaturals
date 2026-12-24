@@ -28,8 +28,8 @@ img.hero{width:100%;border-radius:20px;background:#e9f0e7;min-height:260px;objec
 <h1 id="title">Loading…</h1>
 <p class="price" id="price"></p>
 <div class="content" id="content"></div>
-<ul class="points"><li>Cash on Delivery across Pakistan</li><li>JazzCash &amp; EasyPaisa advance payment</li><li>Order WhatsApp par confirm hota hai</li></ul>
-<a class="cta" id="buy" href="https://wa.me/923094114121" target="_blank" rel="noopener">WhatsApp par order karein →</a>
+<ul class="points"><li>Cash on Delivery across Pakistan</li><li>JazzCash &amp; EasyPaisa advance payment</li><li>Orders are confirmed on WhatsApp</li></ul>
+<a class="cta" id="buy" href="https://wa.me/923094114121" target="_blank" rel="noopener">Order on WhatsApp →</a>
 </div>
 </main>
 <footer>© Anarat Naturals · Made with care in Pakistan</footer>
@@ -40,7 +40,7 @@ img.hero{width:100%;border-radius:20px;background:#e9f0e7;min-height:260px;objec
   function meta(name,val,prop){if(!val)return;var m=document.querySelector('meta['+(prop?'property':'name')+'="'+name+'"]');if(!m){m=document.createElement('meta');m.setAttribute(prop?'property':'name',name);document.head.appendChild(m);}m.setAttribute('content',val);}
   fetch('https://firestore.googleapis.com/v1/projects/anarat-naturals/databases/(default)/documents/products/'+encodeURIComponent(slug)+'?key='+key)
   .then(function(r){return r.ok?r.json():null;}).then(function(doc){
-    if(!doc||!doc.fields){document.getElementById('title').textContent='Product nahi mila';return;}
+    if(!doc||!doc.fields){document.getElementById('title').textContent='Product not found';return;}
     var f=doc.fields,g=function(k){return f[k]?(f[k].stringValue||f[k].integerValue||f[k].doubleValue||''):'';};
     var name=g('name'),desc=g('description'),price=g('price'),img=g('image'),seoTitle=g('seo_title')||name,seoDesc=g('seo_description')||desc,kw=g('keywords');
     document.title=seoTitle+' | Anarat Naturals';
@@ -54,10 +54,10 @@ img.hero{width:100%;border-radius:20px;background:#e9f0e7;min-height:260px;objec
     if(price)schema.offers={'@type':'Offer',priceCurrency:'PKR',price:String(price),availability:'https://schema.org/InStock',url:canon.href};
     s.textContent=JSON.stringify(schema);document.head.appendChild(s);
     document.getElementById('title').textContent=name;
-    document.getElementById('price').textContent=price?'Rs. '+price:'Price WhatsApp par confirm karein';
+    document.getElementById('price').textContent=price?'Rs. '+price:'Please confirm the price on WhatsApp';
     document.getElementById('content').textContent=desc;
     document.getElementById('buy').href='https://wa.me/923094114121?text='+encodeURIComponent('Assalam-o-Alaikum! I want to order '+name+'. Please confirm price and delivery details.');
-  }).catch(function(){document.getElementById('title').textContent='Product load nahi ho saka';});
+  }).catch(function(){document.getElementById('title').textContent='This product could not be loaded';});
 })();
 </script>
 </body>

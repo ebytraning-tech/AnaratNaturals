@@ -24,7 +24,7 @@ footer{text-align:center;color:#718075;padding:26px;font-size:14px}
 <h1 id="title">Loading…</h1>
 <img class="hero" id="hero" alt="" hidden>
 <div class="content" id="content"></div>
-<a class="cta" href="https://wa.me/923094114121" target="_blank" rel="noopener">WhatsApp par order karein →</a>
+<a class="cta" href="https://wa.me/923094114121" target="_blank" rel="noopener">Order on WhatsApp →</a>
 </main>
 <footer>© Anarat Naturals · Made with care in Pakistan</footer>
 <script>
@@ -34,7 +34,7 @@ footer{text-align:center;color:#718075;padding:26px;font-size:14px}
   function meta(name,val,prop){if(!val)return;var m=document.querySelector('meta['+(prop?'property':'name')+'="'+name+'"]');if(!m){m=document.createElement('meta');m.setAttribute(prop?'property':'name',name);document.head.appendChild(m);}m.setAttribute('content',val);}
   fetch('https://firestore.googleapis.com/v1/projects/anarat-naturals/databases/(default)/documents/pages/'+encodeURIComponent(slug)+'?key='+key)
   .then(function(r){return r.ok?r.json():null;}).then(function(doc){
-    if(!doc||!doc.fields){document.getElementById('title').textContent='Page nahi mila';document.getElementById('content').textContent='Ye page mojood nahi hai ya hata diya gaya hai.';return;}
+    if(!doc||!doc.fields){document.getElementById('title').textContent='Page not found';document.getElementById('content').textContent='This page does not exist or has been removed.';return;}
     var f=doc.fields,g=function(k){return f[k]&&f[k].stringValue||'';};
     var title=g('title'),content=g('content'),seoTitle=g('seo_title')||title,seoDesc=g('seo_description'),kw=g('keywords'),img=g('image');
     document.title=seoTitle+' | Anarat Naturals';
@@ -47,7 +47,7 @@ footer{text-align:center;color:#718075;padding:26px;font-size:14px}
     document.head.appendChild(s);
     document.getElementById('title').textContent=title;
     document.getElementById('content').textContent=content;
-  }).catch(function(){document.getElementById('title').textContent='Page load nahi ho saka';});
+  }).catch(function(){document.getElementById('title').textContent='This page could not be loaded';});
 })();
 </script>
 </body>
