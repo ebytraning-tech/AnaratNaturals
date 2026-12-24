@@ -523,7 +523,7 @@ async function loadProducts(){
   const snap=await db.collection('products').get();
   if(snap.empty){box.innerHTML='<p class="muted">Abhi koi extra product nahi hai. Upar se pehla product add karein.</p>';return;}
   box.innerHTML=snap.docs.map(d=>{const p=d.data();return '<div class="item-row"><div style="display:flex;gap:12px;align-items:center">'+(p.image?'<img src="'+esc(p.image)+'" alt="">':'')+'<div><strong>'+esc(p.name)+'</strong><br><small class="muted">'+(p.price?'Rs. '+esc(p.price)+' · ':'')+'<a href="/product/'+esc(d.id)+'" target="_blank" rel="noopener">/product/'+esc(d.id)+' ↗</a></small></div></div><button type="button" class="alt" data-del-product="'+esc(d.id)+'">Delete</button></div>';}).join('');
-  box.querySelectorAll('[data-del-product]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Ye product delete kar dein?'))return;await db.collection('products').doc(b.dataset.delProduct).delete();loadProducts();}));
+  box.querySelectorAll('[data-del-product]').forEach(b=>b.addEventListener('click',async()=>{if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Pakka delete? Dobara dabayein';setTimeout(()=>{b.dataset.armed='';b.textContent='Delete';},4000);return;}await db.collection('products').doc(b.dataset.delProduct).delete();loadProducts();}));
  }catch(e){box.innerHTML='<p class="muted">Products load nahi ho sakay: '+esc(e.message)+'</p>';}
 }
 $('prodSave').addEventListener('click',async()=>{
@@ -545,7 +545,7 @@ async function loadPages(){
   const snap=await db.collection('pages').get();
   if(snap.empty){box.innerHTML='<p class="muted">Abhi koi extra page nahi hai. Upar se pehla page add karein.</p>';return;}
   box.innerHTML=snap.docs.map(d=>{const p=d.data();return '<div class="item-row"><div><strong>'+esc(p.title)+'</strong><br><small class="muted"><a href="/p/'+esc(d.id)+'" target="_blank" rel="noopener">/p/'+esc(d.id)+' ↗</a></small></div><button type="button" class="alt" data-del-page="'+esc(d.id)+'">Delete</button></div>';}).join('');
-  box.querySelectorAll('[data-del-page]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Ye page delete kar dein?'))return;await db.collection('pages').doc(b.dataset.delPage).delete();loadPages();}));
+  box.querySelectorAll('[data-del-page]').forEach(b=>b.addEventListener('click',async()=>{if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Pakka delete? Dobara dabayein';setTimeout(()=>{b.dataset.armed='';b.textContent='Delete';},4000);return;}await db.collection('pages').doc(b.dataset.delPage).delete();loadPages();}));
  }catch(e){box.innerHTML='<p class="muted">Pages load nahi ho sakay: '+esc(e.message)+'</p>';}
 }
 $('pageSave').addEventListener('click',async()=>{
