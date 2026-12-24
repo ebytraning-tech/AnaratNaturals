@@ -458,7 +458,7 @@ async function loadSeo(){
  try{const snap=await db.collection('seo').get();snap.docs.forEach(d=>{overrides[d.id]=d.data();});}catch(e){}
  const results=await Promise.all(SEO_PAGES.map(async url=>{
   try{
-   const res=await fetch(url,{cache:'no-store'});const html=await res.text();
+   const res=await fetch('https://www.anaratnaturals.com'+url,{cache:'no-store'});const html=await res.text();
    const doc=new DOMParser().parseFromString(html,'text/html');
    const baseTitle=(doc.querySelector('title')||{}).textContent||'';
    const baseDesc=((doc.querySelector('meta[name="description"]')||{}).content)||'';
