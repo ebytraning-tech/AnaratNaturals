@@ -73,15 +73,15 @@
   "rewrites": [
     {
       "source": "/dashboard",
-      "destination": "/admin.html"
+      "destination": "/admin"
     },
     {
       "source": "/p/:slug",
-      "destination": "/page.html"
+      "destination": "/page"
     },
     {
       "source": "/product/:slug",
-      "destination": "/product.html"
+      "destination": "/product"
     }
   ],
   "cleanUrls": true
