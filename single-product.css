@@ -752,3 +752,6 @@ header.header{
 @media(max-width:620px){.brand-lockup{width:84px!important}}
 .brand-lockup{width:118px!important;max-height:84px}
 @media(max-width:620px){.brand-lockup{width:96px!important}}
+.brand-lockup{width:92px!important;height:auto!important;max-height:none!important;object-fit:contain}
+.header{height:auto;min-height:88px;padding-top:6px;padding-bottom:6px}
+@media(max-width:620px){.brand-lockup{width:78px!important}.header{min-height:72px}}
