@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anarat Naturals</title>
+<meta name="description" content="Anarat Naturals skincare Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',sans-serif;color:#24352b;background:#faf8f1}
+header{background:#173b29;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:700}.brand{font-family:'Playfair Display',serif;font-size:21px}.brand span{color:#c2a15c}
+main{max-width:820px;margin:0 auto;padding:44px 22px 70px}h1{font-family:'Playfair Display',serif;color:#173b29;font-size:clamp(30px,5vw,44px);line-height:1.15}
+.content{font-size:17px;line-height:1.8;white-space:pre-wrap}.muted{color:#718075}
+.cta{display:inline-block;margin-top:28px;background:#173b29;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+img.hero{width:100%;border-radius:18px;margin:10px 0 24px}
+footer{text-align:center;color:#718075;padding:26px;font-size:14px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">ANARAT NATURALS <span>✦</span></a><a href="/">Home</a></header>
+<main>
+<p class="muted" id="kicker">ANARAT NATURALS</p>
+<h1 id="title">Loading…</h1>
+<img class="hero" id="hero" alt="" hidden>
+<div class="content" id="content"></div>
+<a class="cta" href="https://wa.me/923094114121" target="_blank" rel="noopener">WhatsApp par order karein →</a>
+</main>
+<footer>© Anarat Naturals · Made with care in Pakistan</footer>
+<script>
+(function(){
+  var slug=(location.pathname.match(/\/p\/([^/]+)/)||[])[1]||new URLSearchParams(location.search).get('slug')||'';
+  var key='AIzaSyCMtdjXG0wlf18LcEnImUsYJIene57Je_U';
+  function meta(name,val,prop){if(!val)return;var m=document.querySelector('meta['+(prop?'property':'name')+'="'+name+'"]');if(!m){m=document.createElement('meta');m.setAttribute(prop?'property':'name',name);document.head.appendChild(m);}m.setAttribute('content',val);}
+  fetch('https://firestore.googleapis.com/v1/projects/anarat-naturals/databases/(default)/documents/pages/'+encodeURIComponent(slug)+'?key='+key)
+  .then(function(r){return r.ok?r.json():null;}).then(function(doc){
+    if(!doc||!doc.fields){document.getElementById('title').textContent='Page nahi mila';document.getElementById('content').textContent='Ye page mojood nahi hai ya hata diya gaya hai.';return;}
+    var f=doc.fields,g=function(k){return f[k]&&f[k].stringValue||'';};
+    var title=g('title'),content=g('content'),seoTitle=g('seo_title')||title,seoDesc=g('seo_description'),kw=g('keywords'),img=g('image');
+    document.title=seoTitle+' | Anarat Naturals';
+    meta('description',seoDesc||content.slice(0,155));
+    meta('keywords',kw);meta('og:title',seoTitle,true);meta('og:description',seoDesc||content.slice(0,155),true);
+    if(img){meta('og:image',img,true);var h=document.getElementById('hero');h.src=img;h.alt=title;h.hidden=false;}
+    var canon=document.createElement('link');canon.rel='canonical';canon.href='https://www.anaratnaturals.com/p/'+slug;document.head.appendChild(canon);
+    var s=document.createElement('script');s.type='application/ld+json';
+    s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:seoDesc||'',author:{'@type':'Organization',name:'Anarat Naturals'}});
+    document.head.appendChild(s);
+    document.getElementById('title').textContent=title;
+    document.getElementById('content').textContent=content;
+  }).catch(function(){document.getElementById('title').textContent='Page load nahi ho saka';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product | Anarat Naturals</title>
+<meta name="description" content="Anarat Naturals skincare product Pakistan. Cash on Delivery, JazzCash and EasyPaisa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',sans-serif;color:#24352b;background:#faf8f1}
+header{background:#173b29;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:700}.brand{font-family:'Playfair Display',serif;font-size:21px}.brand span{color:#c2a15c}
+main{max-width:980px;margin:0 auto;padding:44px 22px 70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+h1{font-family:'Playfair Display',serif;color:#173b29;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:6px 0}
+.price{font-size:26px;font-weight:800;color:#173b29}.content{font-size:17px;line-height:1.8;white-space:pre-wrap}
+.muted{color:#718075}.cta{display:inline-block;margin-top:24px;background:#173b29;color:#fff;padding:15px 24px;border-radius:999px;text-decoration:none;font-weight:700}
+img.hero{width:100%;border-radius:20px;background:#e9f0e7;min-height:260px;object-fit:cover}
+.points{line-height:2;padding-left:18px}footer{text-align:center;color:#718075;padding:26px;font-size:14px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">ANARAT NATURALS <span>✦</span></a><a href="/">Home</a></header>
+<main>
+<div><img class="hero" id="hero" alt="" hidden></div>
+<div>
+<p class="muted">ANARAT NATURALS PRODUCT</p>
+<h1 id="title">Loading…</h1>
+<p class="price" id="price"></p>
+<div class="content" id="content"></div>
+<ul class="points"><li>Cash on Delivery across Pakistan</li><li>JazzCash &amp; EasyPaisa advance payment</li><li>Order WhatsApp par confirm hota hai</li></ul>
+<a class="cta" id="buy" href="https://wa.me/923094114121" target="_blank" rel="noopener">WhatsApp par order karein →</a>
+</div>
+</main>
+<footer>© Anarat Naturals · Made with care in Pakistan</footer>
+<script>
+(function(){
+  var slug=(location.pathname.match(/\/product\/([^/]+)/)||[])[1]||new URLSearchParams(location.search).get('slug')||'';
+  var key='AIzaSyCMtdjXG0wlf18LcEnImUsYJIene57Je_U';
+  function meta(name,val,prop){if(!val)return;var m=document.querySelector('meta['+(prop?'property':'name')+'="'+name+'"]');if(!m){m=document.createElement('meta');m.setAttribute(prop?'property':'name',name);document.head.appendChild(m);}m.setAttribute('content',val);}
+  fetch('https://firestore.googleapis.com/v1/projects/anarat-naturals/databases/(default)/documents/products/'+encodeURIComponent(slug)+'?key='+key)
+  .then(function(r){return r.ok?r.json():null;}).then(function(doc){
+    if(!doc||!doc.fields){document.getElementById('title').textContent='Product nahi mila';return;}
+    var f=doc.fields,g=function(k){return f[k]?(f[k].stringValue||f[k].integerValue||f[k].doubleValue||''):'';};
+    var name=g('name'),desc=g('description'),price=g('price'),img=g('image'),seoTitle=g('seo_title')||name,seoDesc=g('seo_description')||desc,kw=g('keywords');
+    document.title=seoTitle+' | Anarat Naturals';
+    meta('description',String(seoDesc).slice(0,160));meta('keywords',kw);
+    meta('og:title',seoTitle,true);meta('og:description',String(seoDesc).slice(0,160),true);meta('og:type','product',true);
+    if(img){meta('og:image',img,true);var h=document.getElementById('hero');h.src=img;h.alt=name;h.hidden=false;}
+    var canon=document.createElement('link');canon.rel='canonical';canon.href='https://www.anaratnaturals.com/product/'+slug;document.head.appendChild(canon);
+    var s=document.createElement('script');s.type='application/ld+json';
+    var schema={'@context':'https://schema.org','@type':'Product',name:name,description:desc,brand:{'@type':'Brand',name:'Anarat Naturals'}};
+    if(img)schema.image=img;
+    if(price)schema.offers={'@type':'Offer',priceCurrency:'PKR',price:String(price),availability:'https://schema.org/InStock',url:canon.href};
+    s.textContent=JSON.stringify(schema);document.head.appendChild(s);
+    document.getElementById('title').textContent=name;
+    document.getElementById('price').textContent=price?'Rs. '+price:'Price WhatsApp par confirm karein';
+    document.getElementById('content').textContent=desc;
+    document.getElementById('buy').href='https://wa.me/923094114121?text='+encodeURIComponent('Assalam-o-Alaikum! I want to order '+name+'. Please confirm price and delivery details.');
+  }).catch(function(){document.getElementById('title').textContent='Product load nahi ho saka';});
+})();
+</script>
+</body>
+</html>

@@ -65,5 +65,15 @@
       "destination": "/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/p/:slug",
+      "destination": "/page.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/product.html"
+    }
   ]
 }

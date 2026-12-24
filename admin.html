@@ -105,6 +105,12 @@ textarea.seo-input{min-height:62px;resize:vertical}
 .detail-item small{display:block;color:var(--muted);margin-bottom:4px;font-weight:600}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 .scrim{display:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}
+.form-grid input,.form-grid textarea,.form-grid select{width:100%;padding:11px 12px;border:1px solid #d8dfd5;border-radius:10px;margin-top:6px;background:#fff}
+.form-grid textarea{min-height:90px;resize:vertical}
+.item-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid #edf0e9}
+.item-row img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:var(--sage)}
+@media(max-width:760px){.form-grid{grid-template-columns:1fr}}
 @media(max-width:1020px){.stats{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){
  .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);transition:.25s;box-shadow:0 0 60px #0006}
@@ -151,7 +157,9 @@ textarea.seo-input{min-height:62px;resize:vertical}
       <a class="side-link" data-view="overview" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
       <a class="side-link" data-view="orders" href="#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>Orders</a>
       <a class="side-link" data-view="stock" href="#stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Stock</a>
+      <a class="side-link" data-view="products" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-1.1z"/></svg>Products</a>
       <div class="side-label">Website</div>
+      <a class="side-link" data-view="pages" href="#pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>Pages / Blog</a>
       <a class="side-link" data-view="seo" href="#seo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>SEO</a>
       <a class="side-link" data-view="tools" href="#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg>Website Tools</a>
       <a class="side-link" data-view="settings" href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</a>
@@ -252,6 +260,46 @@ textarea.seo-input{min-height:62px;resize:vertical}
         <div class="tablewrap"><table class="seo-table"><thead><tr><th>Page</th><th>Title (Google par nazar aata hai)</th><th>Description</th><th>Status</th></tr></thead><tbody id="seoRows"><tr><td colspan="4" class="empty">Pages check ho rahe hain…</td></tr></tbody></table></div>
         <p id="seoMsg" class="notice" aria-live="polite"></p>
       </div>
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="view" id="view-products">
+      <div class="card">
+        <h2>Naya Product Add Karein</h2>
+        <p class="muted">Product homepage par "Our Products" mein nazar aayega aur uska apna page bhi banega: <strong>/product/product-name</strong>. SEO title/description khali chhodein to auto ban jayega, ya khud likh dein (manual).</p>
+        <div class="form-grid">
+          <div><label>Product name *</label><input id="prodName" placeholder="e.g. Vitamin C Serum 30ml"></div>
+          <div><label>Price (Rs.) — khali = price hide</label><input id="prodPrice" type="number" min="0" placeholder="e.g. 1450"></div>
+          <div class="full"><label>Description</label><textarea id="prodDesc" placeholder="Product ki tafseel likhein…"></textarea></div>
+          <div class="full"><label>Image URL (photo ka link)</label><input id="prodImage" placeholder="https://…"></div>
+          <div><label>SEO Title (manual, optional)</label><input id="prodSeoTitle" placeholder="Auto ban jayega agar khali ho"></div>
+          <div><label>Keywords (comma se alag)</label><input id="prodKeywords" placeholder="serum, vitamin c, pakistan"></div>
+          <div class="full"><label>SEO Description (manual, optional)</label><textarea id="prodSeoDesc" style="min-height:60px" placeholder="Auto ban jayega agar khali ho"></textarea></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button id="prodAutoSeo" class="alt" type="button">✦ Auto SEO banayein</button><button id="prodSave" type="button">Product Publish Karein</button></div>
+        <p id="prodMsg" class="notice" aria-live="polite"></p>
+      </div>
+      <div class="card"><h2>Products List</h2><div id="prodList"><p class="muted">Loading…</p></div></div>
+    </section>
+
+    <!-- PAGES -->
+    <section class="view" id="view-pages">
+      <div class="card">
+        <h2>Naya Page / Blog Article Add Karein</h2>
+        <p class="muted">Page ka link hoga: <strong>/p/page-name</strong>. SEO khali chhodein to auto ban jayega, ya khud likh dein (manual).</p>
+        <div class="form-grid">
+          <div class="full"><label>Page title *</label><input id="pageTitleInput" placeholder="e.g. Garmi Mein Skin Care Tips"></div>
+          <div class="full"><label>Content *</label><textarea id="pageContent" style="min-height:170px" placeholder="Poora article yahan likhein…"></textarea></div>
+          <div class="full"><label>Image URL (optional)</label><input id="pageImage" placeholder="https://…"></div>
+          <div><label>SEO Title (manual, optional)</label><input id="pageSeoTitle" placeholder="Auto ban jayega agar khali ho"></div>
+          <div><label>Keywords (comma se alag)</label><input id="pageKeywords" placeholder="skincare, tips, pakistan"></div>
+          <div class="full"><label>SEO Description (manual, optional)</label><textarea id="pageSeoDesc" style="min-height:60px" placeholder="Auto ban jayega agar khali ho"></textarea></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button id="pageAutoSeo" class="alt" type="button">✦ Auto SEO banayein</button><button id="pageSave" type="button">Page Publish Karein</button></div>
+        <p id="pageMsg" class="notice" aria-live="polite"></p>
+      </div>
+      <div class="card"><h2>Pages List</h2><div id="pageList"><p class="muted">Loading…</p></div></div>
     </section>
 
     <!-- TOOLS -->
@@ -420,10 +468,10 @@ async function loadSeo(){
    const desc=ov.description||baseDesc;
    const good=title.length>=20&&title.length<=70&&desc.length>=100&&desc.length<=170&&canon;
    if(good)ok++;
-   return {url,title,desc,canon,good,edited:!!(ov.title||ov.description)};
-  }catch(e){return {url,title:'',desc:'',canon:false,good:false,edited:false};}
+   return {url,title,desc,canon,good,edited:!!(ov.title||ov.description),keywords:ov.keywords||'',robots:ov.robots||'index,follow',og:ov.og_image||''};
+  }catch(e){return {url,title:'',desc:'',canon:false,good:false,edited:false,keywords:'',robots:'index,follow',og:''};}
  }));
- rows.innerHTML=results.map(r=>{const id=seoDocId(r.url);return '<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a>'+(r.edited?'<br><span class="badge ok">Edited</span>':'')+'</td><td><input class="seo-input" id="seoTitle-'+id+'" value="'+esc(r.title)+'" maxlength="120"><small class="muted">'+r.title.length+' characters (behtar: 20-70)</small></td><td><textarea class="seo-input" id="seoDesc-'+id+'" maxlength="320">'+esc(r.desc)+'</textarea><small class="muted">'+r.desc.length+' characters (behtar: 100-170)'+(r.canon?' · canonical ✓':' · canonical missing')+'</small></td><td><span class="badge '+(r.good?'ok':'warn')+'">'+(r.good?'Theek hai':'Check karein')+'</span><div class="seo-actions" style="margin-top:8px"><button type="button" data-seo-save="'+id+'" data-url="'+esc(r.url)+'">Save</button><button type="button" class="alt" data-seo-reset="'+id+'">Reset</button></div></td></tr>';}).join('');
+ rows.innerHTML=results.map(r=>{const id=seoDocId(r.url);return '<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a>'+(r.edited?'<br><span class="badge ok">Edited</span>':'')+'</td><td><input class="seo-input" id="seoTitle-'+id+'" value="'+esc(r.title)+'" maxlength="120"><small class="muted">'+r.title.length+' characters (behtar: 20-70)</small></td><td><textarea class="seo-input" id="seoDesc-'+id+'" maxlength="320">'+esc(r.desc)+'</textarea><small class="muted">'+r.desc.length+' characters (behtar: 100-170)'+(r.canon?' · canonical ✓':' · canonical missing')+'</small><input class="seo-input" style="margin-top:8px" id="seoKw-'+id+'" placeholder="Keywords (comma se alag)" value="'+esc(r.keywords)+'"><input class="seo-input" id="seoOg-'+id+'" placeholder="OG / share image URL" value="'+esc(r.og)+'"><select class="seo-input" id="seoRobots-'+id+'"><option value="index,follow"'+(r.robots!=='noindex,nofollow'?' selected':'')+'>Google mein dikhayein (index)</option><option value="noindex,nofollow"'+(r.robots==='noindex,nofollow'?' selected':'')+'>Google se chhupayein (noindex)</option></select></td><td><span class="badge '+(r.good?'ok':'warn')+'">'+(r.good?'Theek hai':'Check karein')+'</span><div class="seo-actions" style="margin-top:8px"><button type="button" data-seo-save="'+id+'" data-url="'+esc(r.url)+'">Save</button><button type="button" class="alt" data-seo-auto="'+id+'">✦ Auto SEO</button><button type="button" class="alt" data-seo-reset="'+id+'">Reset</button></div></td></tr>';}).join('');
  $('seoPages').textContent=results.length;
  $('seoScore').textContent=ok+' / '+results.length+' pages theek';
  $('seoMsg').textContent='Last check: '+new Date().toLocaleString();
@@ -433,9 +481,10 @@ async function loadSeo(){
   const description=$('seoDesc-'+id).value.trim();
   if(!title||!description){$('seoMsg').textContent='Title aur description dono likhna zaroori hai.';return;}
   btn.disabled=true;$('seoMsg').textContent='Save ho raha hai…';
-  try{await db.collection('seo').doc(id).set({title,description,url:btn.dataset.url,updated_at:firebase.firestore.FieldValue.serverTimestamp()});$('seoMsg').textContent='Save ho gaya. Website par naya title/description lag gaya hai.';loadSeo();}
+  try{await db.collection('seo').doc(id).set({title,description,keywords:$('seoKw-'+id).value.trim(),og_image:$('seoOg-'+id).value.trim(),robots:$('seoRobots-'+id).value,url:btn.dataset.url,updated_at:firebase.firestore.FieldValue.serverTimestamp()});$('seoMsg').textContent='Save ho gaya. Website par naya title/description lag gaya hai.';loadSeo();}
   catch(e){btn.disabled=false;$('seoMsg').textContent='Save nahi ho saka: '+e.message;}
  }));
+ rows.querySelectorAll('[data-seo-auto]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.seoAuto;const t=$('seoTitle-'+id).value.replace(/\|.*$/,'').trim();const words=t.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);if(!$('seoKw-'+id).value)$('seoKw-'+id).value=[...new Set(words)].join(', ')+', anarat naturals, pakistan';if($('seoDesc-'+id).value.trim().length<100)$('seoDesc-'+id).value=(t+' - Anarat Naturals skincare guidance for Pakistan. Cash on Delivery, JazzCash aur EasyPaisa available.').slice(0,160);$('seoMsg').textContent='Auto SEO tayyar hai. Save dabane se lag jayega.';}));
  rows.querySelectorAll('[data-seo-reset]').forEach(btn=>btn.addEventListener('click',async()=>{
   const id=btn.dataset.seoReset;btn.disabled=true;$('seoMsg').textContent='Reset ho raha hai…';
   try{await db.collection('seo').doc(id).delete();$('seoMsg').textContent='Reset ho gaya. Asal title/description wapas aa gaya hai.';loadSeo();}
@@ -443,10 +492,79 @@ async function loadSeo(){
  }));
 }
 $('seoRefresh').addEventListener('click',loadSeo);
-$('refresh').onclick=loadOrders;auth.onAuthStateChanged(user=>{if(!user){show('login');return;}if(!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){show('pending');return;}show('dashboard');loadOrders();loadInventory();loadSeo();});completeEmailLinkSignIn();
+$('refresh').onclick=loadOrders;auth.onAuthStateChanged(user=>{if(!user){show('login');return;}if(!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){show('pending');return;}show('dashboard');loadOrders();loadInventory();loadSeo();loadProducts();loadPages();});completeEmailLinkSignIn();
+
+
+// ---- Products & Pages (dashboard CMS) ----
+function slugify(t){return t.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||('item-'+Date.now());}
+function autoSeo(name,desc){
+ const clean=(desc||'').replace(/\s+/g,' ').trim();
+ return {
+  title:(name+' | Anarat Naturals Pakistan').slice(0,70),
+  description:(clean?clean.slice(0,140):(name+' by Anarat Naturals. Cash on Delivery, JazzCash aur EasyPaisa across Pakistan.')).slice(0,160),
+  keywords:(name.toLowerCase().split(/\s+/).filter(w=>w.length>2).join(', ')+', anarat naturals, skincare pakistan')
+ };
+}
+$('prodAutoSeo').addEventListener('click',()=>{
+ const name=$('prodName').value.trim();if(!name){$('prodMsg').textContent='Pehle product name likhein.';return;}
+ const a=autoSeo(name,$('prodDesc').value);
+ $('prodSeoTitle').value=a.title;$('prodSeoDesc').value=a.description;if(!$('prodKeywords').value)$('prodKeywords').value=a.keywords;
+ $('prodMsg').textContent='Auto SEO ban gaya hai. Chahen to badal kar publish karein.';
+});
+$('pageAutoSeo').addEventListener('click',()=>{
+ const name=$('pageTitleInput').value.trim();if(!name){$('pageMsg').textContent='Pehle page title likhein.';return;}
+ const a=autoSeo(name,$('pageContent').value);
+ $('pageSeoTitle').value=a.title;$('pageSeoDesc').value=a.description;if(!$('pageKeywords').value)$('pageKeywords').value=a.keywords;
+ $('pageMsg').textContent='Auto SEO ban gaya hai. Chahen to badal kar publish karein.';
+});
+async function loadProducts(){
+ const box=$('prodList');if(!box)return;
+ try{
+  const snap=await db.collection('products').get();
+  if(snap.empty){box.innerHTML='<p class="muted">Abhi koi extra product nahi hai. Upar se pehla product add karein.</p>';return;}
+  box.innerHTML=snap.docs.map(d=>{const p=d.data();return '<div class="item-row"><div style="display:flex;gap:12px;align-items:center">'+(p.image?'<img src="'+esc(p.image)+'" alt="">':'')+'<div><strong>'+esc(p.name)+'</strong><br><small class="muted">'+(p.price?'Rs. '+esc(p.price)+' · ':'')+'<a href="/product/'+esc(d.id)+'" target="_blank" rel="noopener">/product/'+esc(d.id)+' ↗</a></small></div></div><button type="button" class="alt" data-del-product="'+esc(d.id)+'">Delete</button></div>';}).join('');
+  box.querySelectorAll('[data-del-product]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Ye product delete kar dein?'))return;await db.collection('products').doc(b.dataset.delProduct).delete();loadProducts();}));
+ }catch(e){box.innerHTML='<p class="muted">Products load nahi ho sakay: '+esc(e.message)+'</p>';}
+}
+$('prodSave').addEventListener('click',async()=>{
+ const name=$('prodName').value.trim();if(!name){$('prodMsg').textContent='Product name zaroori hai.';return;}
+ const a=autoSeo(name,$('prodDesc').value);
+ const id=slugify(name);
+ $('prodSave').disabled=true;$('prodMsg').textContent='Publish ho raha hai…';
+ try{
+  await db.collection('products').doc(id).set({name,price:$('prodPrice').value?Number($('prodPrice').value):'',description:$('prodDesc').value.trim(),image:$('prodImage').value.trim(),seo_title:$('prodSeoTitle').value.trim()||a.title,seo_description:$('prodSeoDesc').value.trim()||a.description,keywords:$('prodKeywords').value.trim()||a.keywords,active:true,updated_at:firebase.firestore.FieldValue.serverTimestamp()});
+  $('prodMsg').innerHTML='Product publish ho gaya! Homepage par nazar aayega. Link: <a href="/product/'+id+'" target="_blank" rel="noopener">/product/'+id+'</a>';
+  ['prodName','prodPrice','prodDesc','prodImage','prodSeoTitle','prodSeoDesc','prodKeywords'].forEach(i=>$(i).value='');
+  loadProducts();
+ }catch(e){$('prodMsg').textContent='Publish nahi ho saka: '+e.message;}
+ $('prodSave').disabled=false;
+});
+async function loadPages(){
+ const box=$('pageList');if(!box)return;
+ try{
+  const snap=await db.collection('pages').get();
+  if(snap.empty){box.innerHTML='<p class="muted">Abhi koi extra page nahi hai. Upar se pehla page add karein.</p>';return;}
+  box.innerHTML=snap.docs.map(d=>{const p=d.data();return '<div class="item-row"><div><strong>'+esc(p.title)+'</strong><br><small class="muted"><a href="/p/'+esc(d.id)+'" target="_blank" rel="noopener">/p/'+esc(d.id)+' ↗</a></small></div><button type="button" class="alt" data-del-page="'+esc(d.id)+'">Delete</button></div>';}).join('');
+  box.querySelectorAll('[data-del-page]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Ye page delete kar dein?'))return;await db.collection('pages').doc(b.dataset.delPage).delete();loadPages();}));
+ }catch(e){box.innerHTML='<p class="muted">Pages load nahi ho sakay: '+esc(e.message)+'</p>';}
+}
+$('pageSave').addEventListener('click',async()=>{
+ const title=$('pageTitleInput').value.trim(),content=$('pageContent').value.trim();
+ if(!title||!content){$('pageMsg').textContent='Title aur content dono zaroori hain.';return;}
+ const a=autoSeo(title,content);
+ const id=slugify(title);
+ $('pageSave').disabled=true;$('pageMsg').textContent='Publish ho raha hai…';
+ try{
+  await db.collection('pages').doc(id).set({title,content,image:$('pageImage').value.trim(),seo_title:$('pageSeoTitle').value.trim()||a.title,seo_description:$('pageSeoDesc').value.trim()||a.description,keywords:$('pageKeywords').value.trim()||a.keywords,updated_at:firebase.firestore.FieldValue.serverTimestamp()});
+  $('pageMsg').innerHTML='Page publish ho gaya! Link: <a href="/p/'+id+'" target="_blank" rel="noopener">/p/'+id+'</a>';
+  ['pageTitleInput','pageContent','pageImage','pageSeoTitle','pageSeoDesc','pageKeywords'].forEach(i=>$(i).value='');
+  loadPages();
+ }catch(e){$('pageMsg').textContent='Publish nahi ho saka: '+e.message;}
+ $('pageSave').disabled=false;
+});
 
 // Professional dashboard shell: sidebar views
-const VIEW_TITLES={overview:['Overview','Aaj ki sales, orders aur website ki halat ek nazar mein'],orders:['Orders','Customer orders, status aur invoice'],stock:['Stock','Cream jars ki inventory aur low-stock alert'],seo:['SEO','Har page ka title aur description check + edit'],tools:['Website Tools','Search Console, Analytics, hosting aur database'],settings:['Settings','Payment methods aur WhatsApp details']};
+const VIEW_TITLES={overview:['Overview','Aaj ki sales, orders aur website ki halat ek nazar mein'],orders:['Orders','Customer orders, status aur invoice'],stock:['Stock','Cream jars ki inventory aur low-stock alert'],seo:['SEO','Har page ka title aur description check + edit'],tools:['Website Tools','Search Console, Analytics, hosting aur database'],settings:['Settings','Payment methods aur WhatsApp details'],products:['Products','Naye products add karein, homepage par khud nazar aayenge'],pages:['Pages / Blog','Naye pages aur articles add karein']};
 function setView(name){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
  document.querySelectorAll('.side-link[data-view]').forEach(a=>a.classList.toggle('active',a.dataset.view===name));
