@@ -54,7 +54,7 @@
   ],
   "redirects": [
     {
-      "source": "/:path((?!dashboard$).*)",
+      "source": "/:path((?!$|dashboard$|.*\\.html$|blog/.*$).*)",
       "has": [
         {
           "type": "host",
