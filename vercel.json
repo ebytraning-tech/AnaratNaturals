@@ -68,6 +68,10 @@
   ],
   "rewrites": [
     {
+      "source": "/dashboard",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/p/:slug",
       "destination": "/page.html"
     },
