@@ -747,3 +747,6 @@ header.header{
 }
 .footer>div a{font-size:11px;padding:6px 4px}
 @media(max-width:620px){.footer>div{gap:8px 18px}.footer>div a{font-size:12px;min-height:48px;padding:8px 6px}.footer>small{font-size:10px}}
+.brand-lockup{width:104px!important;height:auto!important;max-height:76px;object-fit:contain}
+.footer .brand-lockup{background:#fff;border-radius:10px;padding:4px}
+@media(max-width:620px){.brand-lockup{width:84px!important}}
