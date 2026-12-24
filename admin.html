@@ -11,20 +11,20 @@
 </head>
 <body><main class="wrap">
 <div class="top"><div class="brand">ANARAT NATURALS <span style="color:var(--gold)">✦</span> Admin</div><button id="logout" class="alt hidden">Log out</button></div>
-<section id="login" class="panel login"><h1>Admin Login</h1><p class="muted">Enter your authorized email. We’ll send a secure one-time sign-in link.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" value="ha414037@gmail.com" required autocomplete="email"><button type="submit">Send sign-in link</button></form><p id="loginMsg" class="notice" aria-live="polite"></p></section>
+<section id="login" class="panel login"><h1>Admin Login</h1><p class="muted">Enter your authorized email. We’ll send a secure one-time sign-in link.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" value="ebytraning@gmail.com" required autocomplete="email"><button type="submit">Send sign-in link</button></form><p id="loginMsg" class="notice" aria-live="polite"></p></section>
 <section id="pending" class="panel login hidden"><h1>Access pending</h1><p class="muted">Your email is signed in, but admin access has not been activated yet. Contact the site owner to enable access.</p><button id="pendingLogout" class="alt">Log out</button></section>
 <section id="dashboard" class="hidden"><h1>Orders Dashboard</h1><p class="muted">Customer orders saved from the website checkout.</p><div class="stats"><div class="stat"><span class="muted">Total orders</span><strong id="totalCount">0</strong></div><div class="stat"><span class="muted">New orders</span><strong id="newCount">0</strong></div><div class="stat"><span class="muted">Delivered</span><strong id="deliveredCount">0</strong></div></div><section class="inventory-panel"><div class="top" style="margin-bottom:10px"><div><h2 style="margin:0">Stock Management</h2><p class="muted" style="margin:5px 0 0">Skin Cream 110g inventory and low-stock alert.</p></div><span id="stockBadge" class="muted">Loading stock…</span></div><div class="inventory-controls"><div><label for="stockQuantity">Current stock (jars)</label><input id="stockQuantity" type="number" min="0" step="1" value="0"></div><div><label for="stockThreshold">Low-stock alert at (jars)</label><input id="stockThreshold" type="number" min="0" step="1" value="5"></div><button id="saveStock" type="button">Save stock</button></div><div id="stockAlert" class="stock-alert">Loading inventory…</div><p id="stockMsg" class="notice" aria-live="polite"></p></section><div class="sales-reports"><h2>Sales Reports</h2><p class="muted">Daily, weekly and monthly totals. Cancelled orders are excluded; reports use the latest 500 loaded orders.</p><div class="sales-grid"><div class="sales-card"><span>Today</span><strong id="dailySales">Rs. 0</strong><small id="dailyOrders">0 orders</small></div><div class="sales-card"><span>This week</span><strong id="weeklySales">Rs. 0</strong><small id="weeklyOrders">0 orders</small></div><div class="sales-card"><span>This month</span><strong id="monthlySales">Rs. 0</strong><small id="monthlyOrders">0 orders</small></div></div></div><div class="panel"><div class="top"><h2 style="margin:0">Recent orders</h2><button id="refresh" class="alt">Refresh</button></div><div class="filters"><input id="searchOrders" type="search" placeholder="Search name, phone, city, address…"><input id="dateFrom" type="date" aria-label="From date"><input id="dateTo" type="date" aria-label="To date"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="dispatched">Dispatched</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><button id="clearFilters" class="alt" type="button">Clear</button></div><p id="resultCount" class="countline">Showing recent orders</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Contact</th><th>Package</th><th>Total</th><th>Address</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orders"><tr><td colspan="7" class="empty">Loading orders…</td></tr></tbody></table></div><p id="dashMsg" class="notice" aria-live="polite"></p></div></section>
 <div id="orderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="top"><h2 id="modalTitle" style="margin:0">Order details</h2><button id="closeModal" class="alt" type="button">Close</button></div><div id="modalContent"></div><div class="modal-actions"><button id="modalPrint" type="button">Print invoice</button></div></div></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const SUPABASE_URL='https://hefubrlvmbaqylozzhiu.supabase.co';
-const SUPABASE_KEY='sb_publishable_Iym4TQn0eHgRFFaWdwflvw_CS5pkZNy';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+firebase.initializeApp({apiKey:'AIzaSyCMtdjXG0wlf18LcEnImUsYJIene57Je_U',authDomain:'anarat-naturals.firebaseapp.com',projectId:'anarat-naturals',storageBucket:'anarat-naturals.firebasestorage.app',messagingSenderId:'146501825124',appId:'1:146501825124:web:f41ceb2d40eef1fe4ea571'});
+const auth=firebase.auth();const db=firebase.firestore();
+const ADMIN_EMAILS=['ebytraning@gmail.com','ha414037@gmail.com'];
 const $=id=>document.getElementById(id);
 function show(id){['login','pending','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('logout').classList.toggle('hidden',id==='login');}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Sending secure link…';const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:'https://www.anaratnaturals.com/admin.html',shouldCreateUser:true}});$('loginMsg').textContent=error?error.message:'Sign-in link sent. Check your inbox (and spam folder).'});
-async function logout(){await sb.auth.signOut();show('login');}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Sending secure link…';const email=$('email').value.trim();try{await auth.sendSignInLinkToEmail(email,{url:'https://www.anaratnaturals.com/admin.html',handleCodeInApp:true});localStorage.setItem('adminEmailForSignIn',email);$('loginMsg').textContent='Sign-in link sent. Check your inbox (and spam folder).';}catch(error){$('loginMsg').textContent=error.message;}});
+async function logout(){await auth.signOut();show('login');}
 $('logout').onclick=logout;$('pendingLogout').onclick=logout;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let allOrders=[];
@@ -39,7 +39,7 @@ function renderOrders(){
  $('orders').innerHTML=filtered.length?filtered.map(o=>'<tr><td>'+esc(new Date(o.created_at).toLocaleString())+'</td><td><strong>'+esc(o.customer_name)+'</strong><br><small>'+esc(o.cart_summary||'')+'</small></td><td><a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><br>'+esc(o.city)+'</td><td>'+esc(o.pack)+'</td><td>Rs. '+esc(o.total??'—')+'</td><td>'+esc(o.address)+'</td><td><select data-id="'+esc(o.id)+'">'+['new','confirmed','dispatched','delivered','cancelled'].map(s=>'<option '+(o.status===s?'selected':'')+' value="'+s+'">'+s+'</option>').join('')+'</select></td><td><div class="order-actions"><button type="button" class="alt" data-view="'+esc(o.id)+'">View</button><button type="button" data-print="'+esc(o.id)+'">Print</button></div></td></tr>').join(''):'<tr><td colspan="8" class="empty">No matching orders found.</td></tr>';
  $('orders').querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>viewOrder(btn.dataset.view)));
  $('orders').querySelectorAll('[data-print]').forEach(btn=>btn.addEventListener('click',()=>printInvoice(btn.dataset.print)));
- $('orders').querySelectorAll('select').forEach(sel=>sel.addEventListener('change',async()=>{sel.disabled=true;const {error}=await sb.from('orders').update({status:sel.value}).eq('id',sel.dataset.id);$('dashMsg').textContent=error?'Could not update status: '+error.message:'Order status updated.';if(!error)loadOrders();else sel.disabled=false;}));
+ $('orders').querySelectorAll('select').forEach(sel=>sel.addEventListener('change',async()=>{sel.disabled=true;try{await db.collection('orders').doc(sel.dataset.id).update({status:sel.value});$('dashMsg').textContent='Order status updated.';loadOrders();}catch(error){$('dashMsg').textContent='Could not update status: '+error.message;sel.disabled=false;}}));
 }
 
 function findOrder(id){return allOrders.find(o=>String(o.id)===String(id));}
@@ -83,9 +83,8 @@ function updateSalesReports(){
 
 async function loadInventory(){
  $('stockMsg').textContent='Loading stock…';
- const {data,error}=await sb.from('inventory').select('*').eq('id',1).maybeSingle();
- if(error){$('stockMsg').textContent='Stock load error: '+error.message;return;}
- if(!data){$('stockMsg').textContent='Inventory record not found.';return;}
+ let data;
+ try{const snap=await db.collection('inventory').doc('cream-110g').get();data=snap.exists?snap.data():{quantity:0,low_stock_threshold:5};}catch(error){$('stockMsg').textContent='Stock load error: '+error.message;return;}
  $('stockQuantity').value=data.quantity;
  $('stockThreshold').value=data.low_stock_threshold;
  updateStockAlert(data.quantity,data.low_stock_threshold);
@@ -101,17 +100,14 @@ $('saveStock').addEventListener('click',async()=>{
  const quantity=Number($('stockQuantity').value),threshold=Number($('stockThreshold').value);
  if(!Number.isInteger(quantity)||quantity<0||!Number.isInteger(threshold)||threshold<0){$('stockMsg').textContent='Enter valid whole numbers (0 or more).';return;}
  $('saveStock').disabled=true;$('stockMsg').textContent='Saving…';
- const {error}=await sb.from('inventory').update({quantity,low_stock_threshold:threshold,updated_at:new Date().toISOString()}).eq('id',1);
+ try{await db.collection('inventory').doc('cream-110g').set({quantity,low_stock_threshold:threshold,updated_at:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}catch(error){$('saveStock').disabled=false;$('stockMsg').textContent='Could not save stock: '+error.message;return;}
  $('saveStock').disabled=false;
- if(error){$('stockMsg').textContent='Could not save stock: '+error.message;return;}
  updateStockAlert(quantity,threshold);$('stockMsg').textContent='Stock updated successfully.';
 });
 
 async function loadOrders(){
  $('dashMsg').textContent='Loading…';
- const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);
- if(error){$('dashMsg').textContent=error.message;return;}
- allOrders=data||[];
+ try{const snap=await db.collection('orders').orderBy('created_at','desc').limit(500).get();allOrders=snap.docs.map(doc=>{const o=doc.data();o.id=doc.id;o.created_at=o.created_at&&o.created_at.toDate?o.created_at.toDate().toISOString():new Date().toISOString();return o;});}catch(error){$('dashMsg').textContent=error.message;return;}
  $('totalCount').textContent=allOrders.length;
  $('newCount').textContent=allOrders.filter(o=>o.status==='new').length;
  $('deliveredCount').textContent=allOrders.filter(o=>o.status==='delivered').length;
@@ -119,6 +115,6 @@ async function loadOrders(){
 }
 ['searchOrders','dateFrom','dateTo','statusFilter'].forEach(id=>$(id).addEventListener(id==='searchOrders'?'input':'change',renderOrders));
 $('clearFilters').addEventListener('click',function(e){e.preventDefault();$('searchOrders').value='';$('dateFrom').value='';$('dateTo').value='';$('statusFilter').selectedIndex=0;renderOrders();$('resultCount').textContent='Showing '+allOrders.length+' of '+allOrders.length+' recent orders';$('dashMsg').textContent='All filters cleared.';this.blur();});
-async function checkSession(){const {data:{session}}=await sb.auth.getSession();if(!session){show('login');return;}const role=session.user.app_metadata?.role;if(role!=='admin'){show('pending');return;}show('dashboard');loadOrders();loadInventory();}
-$('refresh').onclick=loadOrders;sb.auth.onAuthStateChange(()=>checkSession());checkSession();
+async function completeEmailLinkSignIn(){if(auth.isSignInWithEmailLink(window.location.href)){let email=localStorage.getItem('adminEmailForSignIn');if(!email)email=window.prompt('Please confirm your email for sign-in');if(email){try{await auth.signInWithEmailLink(email,window.location.href);localStorage.removeItem('adminEmailForSignIn');history.replaceState(null,'','/admin.html');}catch(error){$('loginMsg').textContent=error.message;}}}}
+$('refresh').onclick=loadOrders;auth.onAuthStateChanged(user=>{if(!user){show('login');return;}if(!ADMIN_EMAILS.includes((user.email||'').toLowerCase())){show('pending');return;}show('dashboard');loadOrders();loadInventory();});completeEmailLinkSignIn();
 </script></body></html>
