@@ -355,7 +355,7 @@ const auth=firebase.auth();const db=firebase.firestore();
 const ADMIN_EMAILS=['ebytraning@gmail.com','ha414037@gmail.com'];
 const $=id=>document.getElementById(id);
 function show(id){['login','pending','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Sending secure link…';const email=$('email').value.trim();try{await auth.sendSignInLinkToEmail(email,{url:'https://www.anaratnaturals.com/dashboard',handleCodeInApp:true});localStorage.setItem('adminEmailForSignIn',email);$('loginMsg').textContent='Sign-in link sent. Check your inbox (and spam folder).';}catch(error){$('loginMsg').textContent=error.message;}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Sending secure link…';const email=$('email').value.trim();try{await auth.sendSignInLinkToEmail(email,{url:window.location.origin+'/dashboard',handleCodeInApp:true});localStorage.setItem('adminEmailForSignIn',email);$('loginMsg').textContent='Sign-in link sent. Check your inbox (and spam folder).';}catch(error){$('loginMsg').textContent=error.message;}});
 async function logout(){await auth.signOut();show('login');}
 $('logout').onclick=e=>{e.preventDefault();logout();};$('pendingLogout').onclick=logout;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
