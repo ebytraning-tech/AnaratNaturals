@@ -750,3 +750,5 @@ header.header{
 .brand-lockup{width:104px!important;height:auto!important;max-height:76px;object-fit:contain}
 .footer .brand-lockup{background:#fff;border-radius:10px;padding:4px}
 @media(max-width:620px){.brand-lockup{width:84px!important}}
+.brand-lockup{width:118px!important;max-height:84px}
+@media(max-width:620px){.brand-lockup{width:96px!important}}
