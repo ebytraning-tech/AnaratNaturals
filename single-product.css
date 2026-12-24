@@ -247,6 +247,10 @@ html{scroll-behavior:smooth}
 .cod-form textarea{resize:vertical;min-height:78px}
 .cod-submit{width:100%;cursor:pointer;border:1px solid #173b29}
 .cod-submit:hover{background:#173b29}
+.payment-details{border:1px solid #d7dfce;border-radius:12px;padding:13px 14px;background:#f4f5ee;text-align:left}
+.payment-details[hidden]{display:none}
+.payment-details p{margin:0 0 6px;font:600 13px/1.5 var(--sans);color:#203f2d}
+.payment-details small{display:block;font:400 12px/1.6 var(--sans);letter-spacing:0;color:#637267}
 .order-note{min-width:0}
 @media(max-width:560px){.cod-form{gap:11px}.cod-form input,.cod-form textarea,.cod-form select{font-size:16px}}
 
