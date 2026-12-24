@@ -473,13 +473,13 @@ async function loadSeo(){
  }));
  rows.innerHTML=results.map(r=>{const id=seoDocId(r.url);return '<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a>'+(r.edited?'<br><span class="badge ok">Edited</span>':'')+'</td><td><input class="seo-input" id="seoTitle-'+id+'" value="'+esc(r.title)+'" maxlength="120"><small class="muted">'+r.title.length+' characters (recommended: 20-70)</small></td><td><textarea class="seo-input" id="seoDesc-'+id+'" maxlength="320">'+esc(r.desc)+'</textarea><small class="muted">'+r.desc.length+' characters (recommended: 100-170)'+(r.canon?' · canonical ✓':' · canonical missing')+'</small><input class="seo-input" style="margin-top:8px" id="seoKw-'+id+'" placeholder="Keywords (comma-separated)" value="'+esc(r.keywords)+'"><input class="seo-input" id="seoOg-'+id+'" placeholder="OG / share image URL" value="'+esc(r.og)+'"><select class="seo-input" id="seoRobots-'+id+'"><option value="index,follow"'+(r.robots!=='noindex,nofollow'?' selected':'')+'>Show on Google (index)</option><option value="noindex,nofollow"'+(r.robots==='noindex,nofollow'?' selected':'')+'>Hide from Google (noindex)</option></select></td><td><span class="badge '+(r.good?'ok':'warn')+'">'+(r.good?'Good':'Needs review')+'</span><div class="seo-actions" style="margin-top:8px"><button type="button" data-seo-save="'+id+'" data-url="'+esc(r.url)+'">Save</button><button type="button" class="alt" data-seo-auto="'+id+'">✦ Auto SEO</button><button type="button" class="alt" data-seo-reset="'+id+'">Reset</button></div></td></tr>';}).join('');
  $('seoPages').textContent=results.length;
- $('seoScore').textContent=ok+' / '+results.length+' pages theek';
+ $('seoScore').textContent=ok+' / '+results.length+' pages optimized';
  $('seoMsg').textContent='Last check: '+new Date().toLocaleString();
  rows.querySelectorAll('[data-seo-save]').forEach(btn=>btn.addEventListener('click',async()=>{
   const id=btn.dataset.seoSave;
   const title=$('seoTitle-'+id).value.trim();
   const description=$('seoDesc-'+id).value.trim();
-  if(!title||!description){$('seoMsg').textContent='Title aur description dono likhna zaroori hai.';return;}
+  if(!title||!description){$('seoMsg').textContent='Both a title and a description are required.';return;}
   btn.disabled=true;$('seoMsg').textContent='Saving…';
   try{await db.collection('seo').doc(id).set({title,description,keywords:$('seoKw-'+id).value.trim(),og_image:$('seoOg-'+id).value.trim(),robots:$('seoRobots-'+id).value,url:btn.dataset.url,updated_at:firebase.firestore.FieldValue.serverTimestamp()});$('seoMsg').textContent='Save ho gaya. Website par naya title/description lag gaya hai.';loadSeo();}
   catch(e){btn.disabled=false;$('seoMsg').textContent='Could not save: '+e.message;}
@@ -527,7 +527,7 @@ async function loadProducts(){
  }catch(e){box.innerHTML='<p class="muted">Could not load products: '+esc(e.message)+'</p>';}
 }
 $('prodSave').addEventListener('click',async()=>{
- const name=$('prodName').value.trim();if(!name){$('prodMsg').textContent='Product name zaroori hai.';return;}
+ const name=$('prodName').value.trim();if(!name){$('prodMsg').textContent='A product name is required.';return;}
  const a=autoSeo(name,$('prodDesc').value);
  const id=slugify(name);
  $('prodSave').disabled=true;$('prodMsg').textContent='Publishing…';
