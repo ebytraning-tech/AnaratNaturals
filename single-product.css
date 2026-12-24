@@ -725,3 +725,23 @@ header.header{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
+
+/* Responsive QA fixes 2026-12-24 (Haider approved) */
+@media (min-width:621px) and (max-width:1100px){
+  header.header{position:relative}
+  header.header>nav{position:absolute;top:100%;left:0;right:0;z-index:60;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 5% 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 22px #173b2918}
+  header.header>nav.is-open{display:flex}
+  header.header>nav a{display:flex;align-items:center;min-height:44px;padding:10px 4px;border-bottom:1px solid #edf0e9;font-size:12px}
+  header.header>.mobile-menu-toggle{display:flex;flex:0 0 44px;width:44px;height:44px}
+}
+.footer .footer-brand,.footer .footer-brand span,.footer .footer-brand b{color:#fff}
+.footer .footer-brand small{color:#d7c99a}
+.footer a{display:inline-flex;align-items:center;min-height:40px}
+.header nav a{min-height:40px;display:inline-flex;align-items:center}
+@media(max-width:620px){
+  .header nav a{min-height:44px}
+  .footer a{min-height:44px}
+  .wa-float{padding:9px 12px 9px 9px;right:12px;bottom:12px}
+  .wa-float-label{font-size:11px}
+  .announcement,.topbar{font-size:11px}
+}
