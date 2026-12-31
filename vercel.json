@@ -87,6 +87,18 @@
   ],
   "rewrites": [
     {
+      "source": "/assets/anarat-naturals-50gm.webp",
+      "destination": "/assets/anarat-naturals-110gm.webp"
+    },
+    {
+      "source": "/assets/anarat-naturals-50gm.png",
+      "destination": "/assets/anarat-naturals-110gm.png"
+    },
+    {
+      "source": "/assets/anarat-naturals-50gm.png.png",
+      "destination": "/assets/anarat-naturals-110gm.png.png"
+    },
+    {
       "source": "/dashboard",
       "destination": "/admin"
     },
